@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Aturan keamanan Cloud Firestore untuk Natarmia Hijab.
+// Deploy: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Profil pengguna: hanya pemilik akun yang boleh membaca/menulis.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Keranjang: hanya pemilik akun yang boleh membaca/menulis.
+    match /carts/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Katalog produk: semua orang boleh melihat,
+    // hanya pengguna yang login yang boleh mengubah.
+    // (Untuk produksi, batasi penulisan hanya untuk admin.)
+    match /products/{product} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Penanda versi katalog bawaan: boleh dibaca siapa saja agar tamu
+    // juga melihat produk bawaan terbaru, ditulis hanya oleh pengguna login.
+    match /meta/{doc} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

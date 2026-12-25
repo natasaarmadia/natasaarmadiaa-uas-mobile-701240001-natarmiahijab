@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "621992515797",
+    "project_id": "natarmia-hijab",
+    "storage_bucket": "natarmia-hijab.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:621992515797:android:f35661dbe405a99bbe6a5c",
+        "android_client_info": {
+          "package_name": "com.example.natarmia_hijab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDki_JH9itTHL87xTnrC_qoibAcGJyIXXE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
